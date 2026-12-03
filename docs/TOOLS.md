@@ -5,11 +5,17 @@
 | fd | v10.5.2 | `--no-default-features --features completions` | 3.3M | ✅ 正则+隐藏搜索 | 裁 use-jemalloc（C；上游因 Catalina bug 已禁 macOS，iOS 同族 Mach-O 一并裁） |
 | zoxide | v0.10.0 | 默认（default=[]） | 1.1M | ✅ add/query | — |
 | hyperfine | v2.0.0 | 默认 | 1.4M | ✅ 真跑基准+内存统计 | 内存走 getrusage，Darwin 可用 |
-| ripgrep | 16.0.0 | 默认 | | | pcre2 为 opt-in feature，默认纯 Rust；jemalloc 仅 musl64 |
-| bat | v0.27.0 | `--no-default-features --features application,git` | | | patches/bat-ios.patch：minimal-application 里 regex-onig→regex-fancy；git=gix 纯 Rust 不用裁 |
+| ripgrep | 16.0.0 | 默认 | 6.0M | ✅ 计数/目录多线程/管道 | pcre2 为 opt-in feature，默认纯 Rust；jemalloc 仅 musl64 |
+| bat | v0.27.0 | `--no-default-features --features application,git` | 7.1M | ✅ 语法高亮/语言主题内嵌 | patches/bat-ios.patch：minimal-application 里 regex-onig→regex-fancy；git=gix 纯 Rust 不用裁；libc 降 0.2.189 |
 | bottom | 0.15.0 | `--no-default-features` | | | 裁 battery/nvidia/zfs（iPad 无意义）；tag 无 v 前缀 |
 
 ## 构建环境坑账
+
+- **libc ≥0.2.190 把 RTM_* 路由常量关进 macos-only 门**（`cfg_if!`
+  `#[cfg(target_os = "macos")]`），iOS 拿不到 → sysinfo 0.33 的
+  `unix/apple/network.rs` 编译炸 `unresolved import libc::RTM_IFINFO2`。
+  解法：`cargo update -p libc --precise 0.2.189`（≤0.2.189 全 apple 顶层
+  定义）。bat（bugreport→sysinfo）与 bottom（sysinfo 是核心）都中招。
 
 - **ldid -S 改字节**：签名会追加 Mach-O 签名块，部署后 md5 必比不上源文件。
   deploy.sh 的 md5 取在设备侧 ldid **之前**；签名后仅 test -x，能否 exec
