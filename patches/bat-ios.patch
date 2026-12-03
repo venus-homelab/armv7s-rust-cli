@@ -1,0 +1,13 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index b67f561..5a4de10 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -28,7 +28,7 @@ minimal-application = [
+     "clap",
+     "etcetera",
+     "paging",
+-    "regex-onig",
++    "regex-fancy",
+     "wild",
+ ]
+ git = ["gix"] # Support indicating git modifications
