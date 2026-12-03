@@ -27,14 +27,19 @@ ssh ipad '~/.local/bin/<name> --version'
 
 ## 工具清单
 
-| 工具 | 版本 | 裁剪 | 状态 |
+| 工具 | 版本 | 体积 | 状态 |
 |---|---|---|---|
-| fd | | 纯 Rust 直编 | ✅ |
-| zoxide | | 纯 Rust 直编 | ✅ |
-| hyperfine | | 纯 Rust 直编 | ✅ |
-| ripgrep | | --no-default-features + pcre2 关（C） | ✅ |
-| bat | | 关 git2（libgit2 C）/onig（Oniguruma C） | ✅ |
-| bottom | | sysinfo 纯 Rust 直编 | ✅ |
+| fd | 10.5.2 | 3.3M | ✅ 裁 jemalloc（C） |
+| zoxide | 0.10.0 | 1.1M | ✅ 直编 |
+| hyperfine | 2.0.0 | 1.4M | ✅ 直编（内存走 getrusage） |
+| ripgrep | 16.0.0 | 6.0M | ✅ 直编（pcre2 是 opt-in，默认不带） |
+| bat | 0.27.0 | 7.1M | ✅ onig→fancy-regex 补丁；git=gix 纯 Rust |
+| bottom | 0.15.0 | 4.2M | ✅ 裁 battery/nvidia/zfs |
+
+合计 23.1M，全部部署于设备 `/var/mobile/.local/bin/`。
+
+**A6X 基线（hyperfine 实测）**：rg 比 BSD grep 快 8.4x / 省 27.8x 内存；
+小目录上 BSD find 反超 fd（fd 价值在体验而非小树速度）。
 
 各工具的 feature 裁剪与踩坑细节见 [docs/TOOLS.md](docs/TOOLS.md)。
 
