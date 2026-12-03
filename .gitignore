@@ -1,3 +1,6 @@
 tools/
 out/
 *.new
+tmp/
+tests/REPORT.md
+tests/.results
