@@ -1,0 +1,6 @@
+fd	10.5.2	https://github.com/sharkdp/fd/archive/refs/tags/v10.5.2.tar.gz	8991b6504cac33c00528050622dfe3f2a0db1be1a6faf99f69b46d1a8f737dc5
+zoxide	0.10.0	https://github.com/ajeetdsouza/zoxide/archive/refs/tags/v0.10.0.tar.gz	4fcd4272b013a10b637dbcc299c58a9924b94470a9042677ca1a204cc2e9150e
+hyperfine	2.0.0	https://github.com/sharkdp/hyperfine/archive/refs/tags/v2.0.0.tar.gz	f4b71df3c78e4cf752ca6fb6ebc4b025f7ea6a5ca5c48fea75f8a1fdb4c7d721
+ripgrep	16.0.0	https://github.com/BurntSushi/ripgrep/archive/refs/tags/16.0.0.tar.gz	17e7a1a0db80ed9618a0963c7ae4aecb8fce25c70cf7ebed514daf2b38a0d153
+bat	0.27.0	https://github.com/sharkdp/bat/archive/refs/tags/v0.27.0.tar.gz	e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc
+bottom	0.15.0	https://github.com/ClementTsang/bottom/archive/refs/tags/0.15.0.tar.gz	9b38fd551ef9e67bb8dc09a658e7c9594913fc5c43154f264d5b776416ad1c4d
