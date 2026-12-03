@@ -9,20 +9,18 @@
 （QuickJS 运行时），链接驱动 `scripts/ios-link.sh` 与 cc-rs 驱动
 `scripts/ios-cc.sh` 均直接复用，未改动。
 
-## 使用
+## 使用（完整流程见 docs/porting-flow.md）
 
 ```sh
-# 1. 取源码（tools/ 已 gitignore）
-git clone --depth 1 --branch <tag> <repo> tools/<name>
-
-# 2. 构建（产物落 out/，自动 test -s 校验）
-scripts/build.sh tools/<name> <bin-name> [cargo args...]
-
-# 3. 部署（流式 + 设备侧校验 + 三件套 + md5 双端比对）
+# 1. 源锁定：sources.lock 加行（tag tarball + sha256），fetch-src --check 过
+# 2. 取源：tools/fetch-src.sh 缓存下载 → tmp/checkout/ 解包
+#    （平台补丁用 GNU patch -p1；依赖锁 cp locks/<pkg>-Cargo.lock）
+# 3. 构建（产物落 out/，test -s + 符号门禁自动跑，FAIL 即停）
+scripts/build.sh tmp/checkout/<pkg>-<ver> <bin-name> [cargo args...]
+# 4. 部署（流式 + 设备侧校验 + 三件套 + md5 前置比对）
 scripts/deploy.sh <bin-name> <device-name>
-
-# 4. 设备冒烟
-ssh ipad '~/.local/bin/<name> --version'
+# 5. 设备验收（只读回归网）
+cd tests && ./run-all.sh <pkg>
 ```
 
 ## 工具清单
@@ -41,7 +39,9 @@ ssh ipad '~/.local/bin/<name> --version'
 **A6X 基线（hyperfine 实测）**：rg 比 BSD grep 快 8.4x / 省 27.8x 内存；
 小目录上 BSD find 反超 fd（fd 价值在体验而非小树速度）。
 
-各工具的 feature 裁剪与踩坑细节见 [docs/TOOLS.md](docs/TOOLS.md)。
+各工具的 feature 裁剪与踩坑细节见 [docs/TOOLS.md](docs/TOOLS.md)；
+11 步接入流程（含门禁与坑账）见 [docs/porting-flow.md](docs/porting-flow.md)。
+设备只读验收：`cd tests && ./run-all.sh`（2026-12-03：17 用例全绿）。
 
 ## 重建环境
 
